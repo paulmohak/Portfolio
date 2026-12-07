@@ -1,0 +1,10 @@
+gdp_case,dc_case,base,dc_twh,dc_excess,total,dc_share_pct
+Low (avg 5.9%),Low (Axis ~3.3 GW),2672,27.2,10,2682,1.0
+Low (avg 5.9%),Base (S&P Global),2672,57.0,40,2712,2.1
+Low (avg 5.9%),"High (WoodMac 12 GW, upper bound)",2672,83.8,66,2739,3.1
+Base (avg 6.9%),Low (Axis ~3.3 GW),2781,27.2,9,2790,1.0
+Base (avg 6.9%),Base (S&P Global),2781,57.0,39,2820,2.0
+Base (avg 6.9%),"High (WoodMac 12 GW, upper bound)",2781,83.8,66,2846,2.9
+High (avg 7.9%),Low (Axis ~3.3 GW),2893,27.2,8,2901,0.9
+High (avg 7.9%),Base (S&P Global),2893,57.0,38,2931,1.9
+High (avg 7.9%),"High (WoodMac 12 GW, upper bound)",2893,83.8,65,2958,2.8
