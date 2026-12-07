@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from lib import india_model as m
+from lib import ui
 from lib.style import (GRID, REFERENCE, SERIES, SOURCE_COLORS, SOURCE_GROUP, SOURCE_ORDER,
                        TEXT_2, style)
 
@@ -30,15 +31,16 @@ int_2025 = emis_2025 / gen_2025 * 1000
 coal_share_2025 = float(fleet.gen_twh["Coal"] / gen_2025 * 100)
 
 # ---------------------------------------------------------------- header
-st.markdown('<div class="eyebrow">Project · Energy optimisation</div>', unsafe_allow_html=True)
-st.title("India's 2030 power mix: how low can emissions go?")
-st.markdown(
-    '<p class="lede">India needs about <b>2,820 TWh</b> of electricity in 2030, 35% more than in 2025. '
-    "I built a linear-programming model that chooses what to build to meet that demand with the "
-    "lowest emissions, using what India can realistically build in five years. <b>The answer: even if "
-    "everything in the pipeline is delivered, power-sector emissions still rise about 10%</b>. Each "
-    "kWh gets ~19% cleaner, but demand grows faster than clean capacity can be added.</p>",
-    unsafe_allow_html=True,
+ui.page_header(
+    "Project · Energy optimisation",
+    "India's 2030 power mix: how low can emissions go?",
+    "India needs about <b>2,820 TWh</b> of electricity in 2030, 35% more than in 2025. I built a "
+    "linear-programming model that chooses what to build to meet that demand with the lowest emissions, "
+    "using what India can realistically build in five years. <b>The answer: even if everything in the "
+    "pipeline is delivered, power-sector emissions still rise about 10%</b>. Each kWh gets ~19% cleaner, "
+    "but demand grows faster than clean capacity can be added.",
+    actions=[("View model code", "https://github.com/paulmohak/portfolio/blob/main/lib/india_model.py"),
+             ("Ember data", "https://ember-energy.org/data/yearly-electricity-data/")],
 )
 
 k = st.columns(4)
@@ -186,7 +188,7 @@ with tab_mix:
                         marker=dict(color=SOURCE_COLORS[g], line=dict(color="#1c1d21", width=1.5)),
                         hovertemplate=f"{g}: %{{y:,.0f}} {unit}<extra></extra>")
         fig.update_layout(title=title, barmode="stack", bargap=0.45)
-        col.plotly_chart(style(fig, 420, legend="right"), width="stretch")
+        col.plotly_chart(style(fig, 400, legend="right"), width="stretch")
 
     table = mix[["cap_2025_gw", "new_gw", "new_gw_per_yr", "cap_2030_gw", "gen_twh", "share_pct", "cf_pct",
                  "emissions_mt"]].copy()
@@ -222,7 +224,7 @@ with tab_curve:
     fig.update_layout(title="2030 yearly system cost vs emissions")
     fig.update_xaxes(title="2030 emissions, Mt CO₂e", gridcolor=GRID)
     fig.update_yaxes(title="Yearly system cost, $bn")
-    st.plotly_chart(style(fig, 440), width="stretch")
+    st.plotly_chart(style(fig, 420), width="stretch")
     st.info("Costs are placeholder values, so read the curve's **shape**, not its dollar figures. "
             "The first cuts (mostly extra solar) are almost free; the last ones get steeply more "
             "expensive. The lowest-emission point does not depend on costs.", icon=":material/info:")

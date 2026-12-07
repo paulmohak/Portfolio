@@ -1,6 +1,7 @@
 """Mohak Paul - data portfolio. Run with:  streamlit run app.py"""
 import streamlit as st
 
+from lib import ui
 from lib.style import CSS
 
 st.set_page_config(page_title="Mohak Paul · Data Portfolio", page_icon="📊", layout="wide")
@@ -18,9 +19,11 @@ pages = {
 nav = st.navigation(pages)
 
 with st.sidebar:
-    st.markdown("**Mohak Paul**  \nData Analyst · B.Sc. (Hons) Computer Science, University of Delhi")
-    st.markdown("[LinkedIn](https://www.linkedin.com/in/mohak-paul-9a3299293/) · "
-                "[GitHub](https://github.com/paulmohak) · "
-                "[Email](mailto:paulmohak.work@gmail.com)")
+    st.markdown(
+        f'<div class="side-profile">{ui.avatar(44, ring=False)}<span><b>{ui.NAME}</b>'
+        "<small>Data Analyst · B.Sc. (Hons) Computer Science, University of Delhi</small></span></div>"
+        f'<div class="side-links"><a href="{ui.LINKEDIN}" target="_blank">LinkedIn</a>'
+        f'<a href="{ui.GITHUB}" target="_blank">GitHub</a><a href="{ui.EMAIL}">Email</a></div>',
+        unsafe_allow_html=True)
 
 nav.run()

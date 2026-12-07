@@ -3,21 +3,22 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from lib import ui
 from lib.style import SERIES, TEXT_2, style
 
 REPO = "https://github.com/paulmohak/Cryptocurrency-Arbitrage"
 
-st.markdown('<div class="eyebrow">Project · Machine learning on time series</div>', unsafe_allow_html=True)
-st.title("Can an order book predict a profitable crypto trade?")
-st.markdown(
-    '<p class="lede">Given a snapshot of the BTC limit order book, can we tell whether a quick '
-    "buy-then-sell round trip will make money <b>after trading fees</b>? I built the full workflow: "
-    "realistic labels from simulated fills, leakage-free features, time-based validation and an "
-    "honest backtest. <b>The model ranks trades well (ROC AUC 0.877), but at a 0.1% fee almost no "
-    "round trip is profitable, so it loses less money than trading blindly rather than making money.</b></p>",
-    unsafe_allow_html=True,
+ui.page_header(
+    "Project · Machine learning on time series",
+    "Can an order book predict a profitable crypto trade?",
+    "Given a snapshot of the BTC limit order book, can we tell whether a quick buy-then-sell round trip "
+    "will make money <b>after trading fees</b>? I built the full workflow: realistic labels from simulated "
+    "fills, leakage-free features, time-based validation and an honest backtest. <b>The model ranks trades "
+    "well (ROC AUC 0.877), but at a 0.1% fee almost no round trip is profitable, so it loses less money "
+    "than trading blindly rather than making money.</b>",
+    actions=[("View code on GitHub", REPO),
+             ("Kaggle dataset", "https://www.kaggle.com/datasets/martinsn/high-frequency-crypto-limit-order-book-data")],
 )
-st.link_button("View code on GitHub", REPO, icon=":material/code:")
 
 k = st.columns(4)
 k[0].metric("Order-book snapshots", "1.03M", "BTC, 1-second, Apr 2021", delta_color="off", delta_arrow="off")
@@ -46,7 +47,7 @@ with tab_results:
                                hovertemplate="%{x}: " + fmt + "<extra></extra>"))
         fig.update_layout(title=title, barcornerradius=4, bargap=0.45)
         fig.update_yaxes(rangemode="tozero")
-        col.plotly_chart(style(fig, 330, legend=False), width="stretch")
+        col.plotly_chart(style(fig, 340, legend=False), width="stretch")
     st.markdown(
         "- **Test set:** 206,117 rows (the final 20% of time), of which only **0.14%** are profitable.\n"
         "- The model has a **6× higher hit rate** and takes 80% fewer trades, so it loses far less "
@@ -108,7 +109,7 @@ with tab_sim:
             totals=dict(marker=dict(color="#c9ccd1")), connector=dict(line=dict(color="#3a3d44", width=1)),
             hovertemplate="%{x}: %{y:+.3f}%<extra></extra>"))
         fig.update_layout(title="Where the return goes, %")
-        st.plotly_chart(style(fig, 380, legend=False), width="stretch")
+        st.plotly_chart(style(fig, 400, legend=False), width="stretch")
     with c2:
         bid_p, ask_p = mid0 * (1 - dist), mid0 * (1 + dist)
         fig = go.Figure()
@@ -123,7 +124,7 @@ with tab_sim:
                            xanchor="right", yshift=10, font=dict(color=TEXT_2, size=12))
         fig.update_layout(title="Order-book depth, $ thousands")
         fig.update_xaxes(title="Price, $")
-        st.plotly_chart(style(fig, 380), width="stretch")
+        st.plotly_chart(style(fig, 400), width="stretch")
     st.caption("Illustrative order book (15 levels, shaped like the project's BTC data), not live market data.")
 
 # ---------------------------------------------------------------- method
