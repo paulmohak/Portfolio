@@ -105,7 +105,7 @@ with tab_sim:
             x=parts.part, y=parts.value * 100, measure=["relative", "relative", "relative", "total"],
             text=[f"{v * 100:+.3f}%" for v in parts.value], textposition="outside",
             increasing=dict(marker=dict(color=SERIES[0])), decreasing=dict(marker=dict(color=SERIES[1])),
-            totals=dict(marker=dict(color="#191919")), connector=dict(line=dict(color="#d0d0d0", width=1)),
+            totals=dict(marker=dict(color="#c9ccd1")), connector=dict(line=dict(color="#3a3d44", width=1)),
             hovertemplate="%{x}: %{y:+.3f}%<extra></extra>"))
         fig.update_layout(title="Where the return goes, %")
         st.plotly_chart(style(fig, 380, legend=False), width="stretch")
@@ -118,7 +118,7 @@ with tab_sim:
         fig.add_scatter(x=ask_p, y=np.cumsum(depth) / 1000, name="Asks (cumulative)", mode="lines",
                         line=dict(shape="hv", width=2, color=SERIES[1]),
                         hovertemplate="$%{x:,.0f}: $%{y:,.0f}k<extra>Asks</extra>")
-        fig.add_hline(y=notional / 1000, line=dict(color="#9c9c9c", dash="dash", width=1.5))
+        fig.add_hline(y=notional / 1000, line=dict(color="#6b7079", dash="dash", width=1.5))
         fig.add_annotation(x=ask_p[-1], y=notional / 1000, text="your order", showarrow=False,
                            xanchor="right", yshift=10, font=dict(color=TEXT_2, size=12))
         fig.update_layout(title="Order-book depth, $ thousands")

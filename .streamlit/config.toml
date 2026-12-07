@@ -1,9 +1,24 @@
 [theme]
-base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f6f7f9"
-textColor = "#191919"
+base = "dark"
+primaryColor = "#8ab4f8"
+backgroundColor = "#16171a"
+secondaryBackgroundColor = "#1f2125"
+textColor = "#e8e9eb"
+borderColor = "#2c2f35"
+dataframeBorderColor = "#2c2f35"
+linkColor = "#8ab4f8"
+linkUnderline = false
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap, sans-serif"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+baseRadius = "12px"
+buttonRadius = "10px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#111214"
+secondaryBackgroundColor = "#1a1b1e"
+borderColor = "#24262b"
 
 [server]
 headless = true

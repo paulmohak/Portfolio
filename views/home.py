@@ -1,5 +1,7 @@
 import streamlit as st
 
+st.markdown('<span class="status"><span class="dot"></span>Open to Data Analyst roles</span>',
+            unsafe_allow_html=True)
 st.markdown('<div class="eyebrow">Data portfolio</div>', unsafe_allow_html=True)
 st.title("Mohak Paul")
 st.markdown(
@@ -19,7 +21,7 @@ st.subheader("Projects")
 
 left, right = st.columns(2, gap="large")
 
-with left, st.container(border=True):
+with left, st.container(border=True, key="card-india"):
     st.markdown("#### India's 2030 power mix: how low can emissions go?")
     st.markdown(
         '<span class="tag">Optimisation (LP)</span><span class="tag">Forecasting</span>'
@@ -31,11 +33,11 @@ with left, st.container(border=True):
         "~2,820 TWh of demand with the lowest emissions, using real build limits."
     )
     m1, m2 = st.columns(2)
-    m1.metric("Lowest realistic 2030 emissions", "1,527 Mt", "+10% vs 2025", delta_color="inverse")
+    m1.metric("2030 emissions, best case", "1,527 Mt", "+10% vs 2025", delta_color="inverse")
     m2.metric("Emissions per kWh", "542 g", "-19% vs 2025", delta_color="inverse")
     st.page_link("views/india_emissions.py", label="Open the interactive dashboard", icon=":material/arrow_forward:")
 
-with right, st.container(border=True):
+with right, st.container(border=True, key="card-crypto"):
     st.markdown("#### Can an order book predict a profitable crypto trade?")
     st.markdown(
         '<span class="tag">Machine learning</span><span class="tag">Time series</span>'
@@ -48,12 +50,14 @@ with right, st.container(border=True):
     )
     m1, m2 = st.columns(2)
     m1.metric("Test ROC AUC", "0.877")
-    m2.metric("Round trips profitable after fees", "0.035%")
+    m2.metric("Profitable after fees", "0.035%")
     st.page_link("views/crypto_orderbook.py", label="Open the project", icon=":material/arrow_forward:")
 
 st.write("")
 st.subheader("Skills")
-s1, s2, s3 = st.columns(3)
-s1.markdown("**Analysis**  \nPython (pandas, NumPy, SciPy), SQL, Excel")
-s2.markdown("**Modelling**  \nLinear programming, regression & forecasting, scikit-learn")
-s3.markdown("**Reporting**  \nPower BI, Streamlit, Plotly, matplotlib")
+for col, (name, text) in zip(st.columns(3), [
+        ("Analysis", "Python (pandas, NumPy, SciPy), SQL, Excel"),
+        ("Modelling", "Linear programming, regression & forecasting, scikit-learn"),
+        ("Reporting", "Power BI, Streamlit, Plotly, matplotlib")]):
+    with col, st.container(border=True, key=f"card-skill-{name.lower()}"):
+        st.markdown(f"**{name}**  \n<span class='note'>{text}</span>", unsafe_allow_html=True)

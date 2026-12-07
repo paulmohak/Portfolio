@@ -63,7 +63,7 @@ with tab_today:
         fig = go.Figure()
         for g in [g for g in SOURCE_ORDER if g in gen.columns]:
             fig.add_scatter(x=gen.index, y=gen[g], name=g, stackgroup="gen", mode="lines",
-                            line=dict(width=0.8, color="white"), fillcolor=SOURCE_COLORS[g],
+                            line=dict(width=0.8, color="#1c1d21"), fillcolor=SOURCE_COLORS[g],
                             hovertemplate=f"{g}: %{{y:,.0f}} TWh<extra></extra>")
         fig.update_layout(title="Generation by source, TWh", hovermode="x unified")
         st.plotly_chart(style(fig, 400, legend="right"), width="stretch")
@@ -99,7 +99,7 @@ with tab_demand:
         fig.add_scatter(x=[2025, 2030], y=[d.loc[2025], mid], mode="lines", name="Central forecast",
                         line=dict(width=2, color=SERIES[0], dash="dot"), hoverinfo="skip")
         fig.add_scatter(x=[2030], y=[mid], mode="markers", name="2030 range",
-                        marker=dict(size=10, color=SERIES[0], line=dict(width=2, color="white")),
+                        marker=dict(size=10, color=SERIES[0], line=dict(width=2, color="#1c1d21")),
                         error_y=dict(type="data", symmetric=False, array=[hi - mid], arrayminus=[mid - lo],
                                      color=SERIES[0], thickness=2, width=8),
                         hovertemplate=f"2030: {mid:,} TWh (range {lo:,}–{hi:,})<extra></extra>")
@@ -159,7 +159,8 @@ with tab_mix:
     k[2].metric("Coal share of generation", f"{summ['coal_share']:.0f}%",
                 f"{summ['coal_share'] - coal_share_2025:+.0f} pts vs 2025", delta_color="inverse")
     k[3].metric("Non-fossil capacity", f"{summ['non_fossil_gw']:,.0f} GW",
-                f"{summ['non_fossil_gw'] - 500:+,.0f} GW vs 500 GW target")
+                f"{summ['non_fossil_gw'] - 500:+,.0f} GW vs target",
+                help="India's official target: 500 GW of non-fossil capacity by 2030")
 
     if summ["firm_shortfall_gw"] > 0.5:
         st.warning(f"**Reliability gap:** the fleet is {summ['firm_shortfall_gw']:,.0f} GW short of reliable capacity "
@@ -182,7 +183,7 @@ with tab_mix:
             if then_col == "gen_twh" and mix_g.loc[g, "gen_twh"] < 0.5 and fleet_g[now_col].get(g, 0) < 0.5:
                 continue
             fig.add_bar(x=["2025", "2030"], y=[fleet_g[now_col].get(g, 0.0), mix_g.loc[g, then_col]], name=g,
-                        marker=dict(color=SOURCE_COLORS[g], line=dict(color="white", width=1.5)),
+                        marker=dict(color=SOURCE_COLORS[g], line=dict(color="#1c1d21", width=1.5)),
                         hovertemplate=f"{g}: %{{y:,.0f}} {unit}<extra></extra>")
         fig.update_layout(title=title, barmode="stack", bargap=0.45)
         col.plotly_chart(style(fig, 420, legend="right"), width="stretch")
@@ -209,7 +210,7 @@ with tab_curve:
         f = r[0]
         fig.add_scatter(x=f.emissions_mt, y=f.cost_bn_usd, mode="lines+markers", name=m.SCENARIO_LABELS[sc],
                         line=dict(width=2, color=SERIES[i]),
-                        marker=dict(size=8, color=SERIES[i], line=dict(width=2, color="white")),
+                        marker=dict(size=8, color=SERIES[i], line=dict(width=2, color="#1c1d21")),
                         hovertemplate="%{x:,.0f} Mt · $%{y:,.1f} bn/yr<extra>" + m.SCENARIO_LABELS[sc] + "</extra>")
         ends.append((f.emissions_mt.iloc[-1], f.cost_bn_usd.iloc[-1], m.SCENARIO_LABELS[sc]))
     for x, y, name in ends:
